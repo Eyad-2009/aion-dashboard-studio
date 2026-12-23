@@ -1,10 +1,6 @@
 # AION Personal Command Center — AI Studio & Agent Handoff
 
-This file is the shared context bridge between **Google AI Studio** (`Eyad-2009/aion-dashboard-studio`) and **Antigravity** (`Eyad-2009/aion-dashboard`).
-
-## Two-Repo Workflow
-- **Production Repo:** `Eyad-2009/aion-dashboard` (`main`) — protected source of truth managed by Antigravity.
-- **AI Studio Repo (`studio`):** `Eyad-2009/aion-dashboard-studio` (`main`) — safe sandbox repo for Google AI Studio. Changes here are reviewed and selectively merged into `Eyad-2009/aion-dashboard` without overwriting history.
+This file is the shared context bridge between **Google AI Studio** and **Antigravity**.
 
 ## Live Links & Project Info
 - **App Name:** AION (Personal Command Center)
@@ -45,18 +41,6 @@ Zero-dependency Node.js (`>=20`) using native `fetch`, Web Standard `crypto.subt
 1. Verify updated `schema.sql` has been executed in Supabase SQL Editor so the 7 new tables are active.
 2. Re-add PWA to mobile home screens if the pre-rebrand "Command Center" icon is cached.
 3. Optional cleanup: remove old Cloudflare Pages project (`command-center-esm.pages.dev`).
-
-## File Ownership (avoid merge conflicts!)
-
-**Antigravity owns (do NOT edit in AI Studio):**
-`db.js`, `router.js`, `api/index.js`, `server.js`, `local-media.js`, `media-bridge.ps1`, `schema.sql`,
-`public/index.html`, `public/dashboard.js`, `public/feedback.js`, `public/style.css`, `public/particle-clouds.js`, `public/sw.js`.
-
-**Google AI Studio owns / extends:**
-1. `public/foods-catalog.js` — expand `AION_FOOD_CATALOG` (regional/branded foods, restaurant items). Keep the exact schema:
-   `{ name, category, serving_label, serving_grams, calories, protein_g, carbs_g, fat_g }`. Keep values realistic per listed serving.
-2. `public/themes.css` — build switchable theme packs (`midnight-oled`, `aurora-frost`, `desert-dune`, `cyber-crimson`, ...) using ONLY the CSS variables listed in the file header, via `html[data-theme="..."]`. Do not edit other files; theme switching UI will be wired by Antigravity.
-3. Visual polish proposals for the Now Playing widget (`.np-card`, `.np-art`, `.np-eq`, `.np-progress`) — write proposals as CSS inside `themes.css`.
 
 ## Notes for Google AI Studio / Antigravity
 Add requests, UI change proposals, or review notes below so both tools stay aligned:

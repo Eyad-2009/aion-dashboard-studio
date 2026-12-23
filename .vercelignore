@@ -1,16 +1,11 @@
 .agents/
 .env
-.env.*
 .netlify/
 .vercel/
-.wrangler/
 data/
 server.js
-local-media.js
-media-bridge.js
 schema.sql
 README.md
-HANDOFF.md
 *.log
 *.err
-public/*.jpeg
+public/App Icon Mark*.jpeg
